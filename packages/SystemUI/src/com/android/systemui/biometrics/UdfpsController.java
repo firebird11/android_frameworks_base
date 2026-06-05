@@ -371,6 +371,14 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         public void showUdfpsOverlay(long requestId, int sensorId, int reason,
                 @NonNull IUdfpsOverlayControllerCallback callback) {
             mUdfpsOverlayInteractor.setRequestId(requestId);
+
+            if (mUdfpsAnimation != null) {
+                mUdfpsAnimation.setIsKeyguard(
+                        reason == REASON_AUTH_KEYGUARD
+                                || mKeyguardStateController.isShowing()
+                                || mStatusBarStateController.isDozing());
+            }
+
             mFgExecutor.execute(() -> UdfpsController.this.showUdfpsOverlay(
                     new UdfpsControllerOverlay(
                         mContext,
